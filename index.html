@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia L20 · Serviços</title>
+<meta name="description" content="Tabela de serviços e valores da Barbearia L20.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, clássico de barbearia, sem exageros
+   IDEA: o quadro de preços pendurado na parede da barbearia
+   PICTURE: o selo L20 grande, sobre o azul com moldura dourada
+   COLOUR+TYPE: azul-marinho e dourado do logo; Playfair Display + Cinzel
+   LAYOUT: cabeçalho, capa com selo, lista de serviços com filtros, rodapé */
+:root{color-scheme:dark;--navy:#0A1F4F;--navy-d:#071638;--navy-l:#10296A;--gold:#D9AA2B;--gold-l:#F0CF63;--white:#FBF8F1;--muted:#B9A877;--line:rgba(217,170,43,.45)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--navy-d);color:var(--white);font:17px/1.55 "Playfair Display",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold-l);outline-offset:3px}
+
+/* cabeçalho */
+.top{position:sticky;top:0;z-index:10;background:rgba(7,22,56,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1080px;margin:auto;padding:10px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Cinzel,serif;font-weight:700;font-size:18px;letter-spacing:.08em}
+.brand img{width:44px;height:44px;object-fit:contain}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{font-family:Cinzel,serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-decoration:none;padding:12px 14px;border-radius:4px;color:var(--muted)}
+.nav a:hover{color:var(--gold-l)}
+
+/* capa */
+.hero{background:radial-gradient(ellipse at 50% 40%,var(--navy-l) 0%,var(--navy) 50%,var(--navy-d) 100%);padding:clamp(40px,7vw,88px) max(5vw,16px) clamp(48px,7vw,96px);text-align:center;position:relative}
+.frame{position:relative;max-width:900px;margin:auto;border:2px solid var(--gold);padding:clamp(32px,6vw,64px) clamp(18px,5vw,56px)}
+.frame::after{content:"";position:absolute;inset:7px;border:1px solid var(--line);pointer-events:none}
+.frame i{position:absolute;width:13px;height:13px;background:var(--gold);transform:rotate(45deg)}
+.frame i:nth-child(1){top:-8px;left:-8px}.frame i:nth-child(2){top:-8px;right:-8px}.frame i:nth-child(3){bottom:-8px;left:-8px}.frame i:nth-child(4){bottom:-8px;right:-8px}
+.seal{width:clamp(200px,38vw,320px);height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+.hero h1{font-weight:700;font-size:clamp(34px,5.6vw,52px);line-height:1.05;margin-top:28px;text-wrap:balance}
+.hero p{color:var(--muted);margin-top:12px;font-size:17px}
+.rule{display:flex;align-items:center;gap:14px;width:min(320px,70%);margin:24px auto 0}
+.rule span{flex:1;height:1.5px;background:var(--gold)}
+.rule b{width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.cta{display:inline-block;margin-top:30px;font-family:Cinzel,serif;font-weight:700;font-size:15px;letter-spacing:.08em;text-decoration:none;color:var(--navy-d);background:linear-gradient(180deg,var(--gold-l),var(--gold));padding:14px 28px;border-radius:3px;min-height:48px}
+.cta:hover{filter:brightness(1.06)}
+
+/* serviços */
+.menu{background:var(--navy);padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.menu .in{max-width:760px;margin:auto}
+.menu h2{font-weight:700;font-size:clamp(32px,4.4vw,44px);line-height:1.05;text-align:center}
+.menu .sub{text-align:center;color:var(--muted);margin-top:8px}
+.filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:28px 0 8px}
+.filters button{font:600 15px Cinzel,serif;letter-spacing:.05em;color:var(--white);background:transparent;border:1px solid var(--line);border-radius:999px;padding:0 20px;min-height:44px;cursor:pointer;transition:background .2s,color .2s}
+.filters button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy-d)}
+.group{margin-top:34px}
+.group[hidden]{display:none}
+.gt{display:flex;align-items:center;gap:16px;font-family:Cinzel,serif;font-weight:700;font-size:17px;letter-spacing:.14em;color:var(--gold-l);margin-bottom:6px}
+.gt::after{content:"";flex:1;height:1px;background:var(--line)}
+.row{display:grid;grid-template-columns:auto minmax(24px,1fr) auto;align-items:baseline;column-gap:14px;padding:14px 0 12px;border-bottom:1px solid rgba(217,170,43,.12)}
+.row:last-child{border-bottom:0}
+.name{font-size:clamp(19px,2.4vw,24px);font-weight:500}
+.dots{border-bottom:2px dotted rgba(217,170,43,.5);transform:translateY(-6px)}
+.price{font-size:clamp(20px,2.5vw,25px);font-weight:700;color:var(--gold-l);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.price small{font-size:.62em;color:var(--gold);margin-right:5px;font-weight:500}
+.dur{grid-column:1/-1;display:flex;align-items:center;gap:7px;font-size:14px;color:var(--muted);margin-top:2px}
+.dur svg{width:14px;height:14px;flex:none}
+
+/* rodapé */
+.foot{background:var(--navy-d);border-top:1px solid var(--line);padding:36px max(5vw,16px);text-align:center;color:var(--muted);font-size:15px}
+.foot img{width:72px;height:72px;object-fit:contain;display:block;margin:0 auto 12px}
+
+
+/* links externos */
+.ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);color:var(--gold-l);text-decoration:none;transition:background .2s,color .2s}
+.ico:hover{background:var(--gold);color:var(--navy-d)}
+.ico svg{width:20px;height:20px}
+.book{font-family:Cinzel,serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-decoration:none;color:var(--navy-d);background:linear-gradient(180deg,var(--gold-l),var(--gold));padding:0 16px;min-height:44px;display:inline-flex;align-items:center;gap:8px;border-radius:3px}
+.book svg{width:18px;height:18px}
+.actions{display:flex;align-items:center;gap:10px}
+.ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
+.ctas .cta{margin-top:0;display:inline-flex;align-items:center;gap:10px}
+.cta svg{width:20px;height:20px}
+.cta.ghost{background:transparent;color:var(--gold-l);border:1px solid var(--gold)}
+.cta.ghost:hover{background:rgba(217,170,43,.12)}
+.agenda{background:var(--navy-d);padding:clamp(40px,6vw,72px) max(5vw,16px);text-align:center;border-top:1px solid var(--line)}
+.agenda h2{font-weight:700;font-size:clamp(30px,4vw,40px);line-height:1.05;text-wrap:balance}
+.agenda p{color:var(--muted);margin-top:10px}
+.social{display:flex;justify-content:center;gap:12px;margin-top:14px}
+.foot .handle{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:var(--gold-l);text-decoration:none;min-height:44px}
+.foot .handle svg{width:18px;height:18px}
+@media(max-width:600px){.nav{display:none}.book{padding:0 14px}}
+@media(max-width:600px){
+  .brand span{display:none}
+  .nav a{padding:12px 10px;font-size:13px}
+  .row{column-gap:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .row{animation:in .45s ease both}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#inicio"><img src="assets/logo.png" alt=""><span>Barbearia L20</span></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#servicos">Serviços</a>
+      <a href="#avulsos" data-jump="avulsos">Avulsos</a>
+      <a href="#combos" data-jump="combos">Combos</a>
+    </nav>
+    <div class="actions">
+      <a class="ico" href="https://www.instagram.com/barbearia__l20/" target="_blank" rel="noopener" aria-label="Instagram da Barbearia L20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a class="book" href="https://chat.inbarberapp.com/Barbearial20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span>Agendar</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="frame">
+      <i></i><i></i><i></i><i></i>
+      <img class="seal" src="assets/logo.png" alt="Barbearia L20 — since 2017" width="555" height="560">
+      <h1>Tabela de serviços</h1>
+      <p>Cortes, barba e tratamentos desde 2017</p>
+      <div class="rule"><span></span><b></b><span></span></div>
+      <div class="ctas">
+        <a class="cta" href="https://chat.inbarberapp.com/Barbearial20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Agendar horário</a>
+        <a class="cta ghost" href="#servicos">Ver serviços e valores</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="servicos">
+    <div class="in">
+      <h2>Serviços e valores</h2>
+      <p class="sub">Valores e tempo médio de cada atendimento</p>
+      <div class="filters" role="group" aria-label="Filtrar serviços">
+        <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-f="avulsos" aria-pressed="false">Avulsos</button>
+        <button type="button" data-f="combos" aria-pressed="false">Combos</button>
+      </div>
+      <div class="group" id="avulsos"><h3 class="gt">Avulsos</h3><div class="list"></div></div>
+      <div class="group" id="combos"><h3 class="gt">Combos</h3><div class="list"></div></div>
+    </div>
+  </section>
+
+  <section class="agenda" id="agendar">
+    <h2>Garanta seu horário</h2>
+    <p>Escolha o serviço e o horário direto pela agenda online.</p>
+    <div class="ctas">
+      <a class="cta" href="https://chat.inbarberapp.com/Barbearial20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Agendar agora</a>
+      <a class="cta ghost" href="https://www.instagram.com/barbearia__l20/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Siga no Instagram</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <img src="assets/logo.png" alt="">
+  Barbearia L20 · desde 2017<br>
+  <a class="handle" href="https://www.instagram.com/barbearia__l20/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>@barbearia__l20</a>
+</footer>
+
+<script>
+{
+  const servicos = {
+    avulsos: [
+      ["Corte", 40, 30],
+      ["Barba", 30, 30],
+      ["Penteado", 20, 20]
+    ],
+    combos: [
+      ["Corte e sobrancelha", 50, 35],
+      ["Corte e barba", 65, 60],
+      ["Corte e hidratação", 50, 50],
+      ["Corte e penteado", 60, 45],
+      ["Corte e relaxamento", 65, 60],
+      ["Corte e progressiva", 100, 60],
+      ["Corte e botox", 100, 60],
+      ["Corte e luzes", 130, 120]
+    ]
+  };
+  const brl = v => v.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+  const dur = m => m < 60 ? `${m} min` : (m % 60 ? `${Math.floor(m/60)} h ${m%60} min` : `${m/60} ${m === 60 ? "hora" : "horas"}`);
+  const clock = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.5V8l2.3 1.6"/></svg>';
+  const row = ([n, p, m], i) =>
+    `<div class="row" style="animation-delay:${i*40}ms"><span class="name">${n}</span><span class="dots" aria-hidden="true"></span>` +
+    `<span class="price"><small>R$</small>${brl(p)}</span><span class="dur">${clock}${dur(m)}</span></div>`;
+
+  for (const [k, lista] of Object.entries(servicos))
+    document.querySelector(`#${k} .list`).innerHTML = lista.map(row).join("");
+
+  const btns = document.querySelectorAll(".filters button");
+  const filtrar = f => {
+    btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.f === f));
+    for (const k of Object.keys(servicos)) document.getElementById(k).hidden = f !== "todos" && f !== k;
+  };
+  btns.forEach(b => b.addEventListener("click", () => filtrar(b.dataset.f)));
+  document.querySelectorAll("[data-jump]").forEach(a => a.addEventListener("click", () => filtrar("todos")));
+}
+</script>
+</body>
+</html>
